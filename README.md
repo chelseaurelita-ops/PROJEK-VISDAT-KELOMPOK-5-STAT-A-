@@ -22,6 +22,6 @@ Secara substantif, analisis dan visualisasi proyek ini selaras dengan pencapaian
 Output Hasil Projek:
 1. Laporan Projek (PDF)
 2. Poster Infografis Visualisasi Data Projek (gambar/ppt/pdf)
-3. Kode R (dapat dijalankan ulang, asal kamu running dulu dataset kita :P )
+3. Kode R (dapat dijalankan ulang)
 
 
