@@ -1,0 +1,36 @@
+# EDA
+# Membaca data
+library(readxl)
+data <- read_excel("C:/Users/ACER/Downloads/dataset_kell5.xlsx", sheet = "prov")
+
+# Pemeriksaan data
+# Jumlah observasi dan variabel
+print(dim(data))
+
+# Jumlah missing value
+print(sum(is.na(data)))
+
+# Missing value setiap variabel
+print(colSums(is.na(data)))
+
+# Jumlah data duplikat
+print(sum(duplicated(data)))
+
+# Jumlah provinsi
+print(length(unique(data$provinsi)))
+
+# Memilih variabel penelitian
+data_analisis <- data %>%
+  select(
+    tpt_feb24,
+    tpt_feb25,
+    tpt_feb26,
+    tpt_ags24,
+    tpt_ags25,
+    tpt_ags26,
+    tpak_ags25,
+    pdrbhk25_ribu,
+    apm_sma25,
+    giniratio25_s2
+  )
+summary(data_analisis)
