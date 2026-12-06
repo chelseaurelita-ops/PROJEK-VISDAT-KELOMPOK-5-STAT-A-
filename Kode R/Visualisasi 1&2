@@ -28,17 +28,22 @@ data <- data %>%
 data_peta <- peta %>%
   left_join(data, by = c("PROVINSI" = "provinsi"))
 
-# Visualisasi 1: Peta PDRB per kapita 2025
+
+# ==================================================
+# VISUALISASI 1: PETA PDRB PER KAPITA ADHK 2010
+# TAHUN 2025
+# ==================================================
+
 ggplot(data_peta) +
   geom_sf(aes(fill = pdrbhk25_ribu),
           color = "white",
           linewidth = 0.2) +
   scale_fill_viridis(
     option = "plasma",
-    name = "PDRB per Kapita\n(Ribu Rupiah)"
+    name = "PDRB per Kapita\n(ADHK 2010, Ribu Rupiah)"
   ) +
   labs(
-    title = "Persebaran PDRB per Kapita ADHK Tahun 2025 Menurut Provinsi di Indonesia",
+    title = "Persebaran PDRB per Kapita Atas Dasar Harga Konstan (ADHK) 2010 Tahun 2025 Menurut Provinsi di Indonesia",
     caption = "Sumber: Badan Pusat Statistik (BPS)"
   ) +
   theme_minimal() +
@@ -52,17 +57,24 @@ ggplot(data_peta) +
     panel.grid = element_blank()
   )
 
-# Visualisasi 2: Grouped bar chart TPT Februari 2024-2026
-# (5 provinsi dengan TPT tertinggi dan 5 provinsi dengan TPT terendah pada Februari 2026)
+
+# ==================================================
+# VISUALISASI 2: GROUPED BAR CHART TPT FEBRUARI 2024-2026
+# 5 PROVINSI DENGAN TPT TERTINGGI DAN TERENDAH
+# ==================================================
 
 # Memilih 5 teratas dan 5 terendah berdasarkan TPT Februari 2026
-lima_tertinggi <- data %>% slice_max(tpt_feb26, n = 5, with_ties = FALSE) %>%
+lima_tertinggi <- data %>%
+  slice_max(tpt_feb26, n = 5, with_ties = FALSE) %>%
   mutate(kelompok = "5 Provinsi dengan TPT Tertinggi")
-lima_terendah  <- data %>% slice_min(tpt_feb26, n = 5, with_ties = FALSE) %>%
+
+lima_terendah <- data %>%
+  slice_min(tpt_feb26, n = 5, with_ties = FALSE) %>%
   mutate(kelompok = "5 Provinsi dengan TPT Terendah")
 
 provinsi_terpilih <- bind_rows(lima_tertinggi, lima_terendah) %>%
   arrange(tpt_feb26)
+
 
 # Mengambil variabel TPT Februari 2024-2026 untuk provinsi terpilih
 data_tpt <- provinsi_terpilih %>%
@@ -85,10 +97,19 @@ data_tpt <- provinsi_terpilih %>%
       "tpt_feb25" = "Februari 2025",
       "tpt_feb26" = "Februari 2026"
     ),
-    provinsi = factor(provinsi, levels = provinsi_terpilih$provinsi),
-    kelompok = factor(kelompok, levels = c("5 Provinsi dengan TPT Tertinggi",
-                                           "5 Provinsi dengan TPT Terendah"))
+    provinsi = factor(
+      provinsi,
+      levels = provinsi_terpilih$provinsi
+    ),
+    kelompok = factor(
+      kelompok,
+      levels = c(
+        "5 Provinsi dengan TPT Tertinggi",
+        "5 Provinsi dengan TPT Terendah"
+      )
+    )
   )
+
 
 # Membuat grouped bar chart
 grafik_tpt <- ggplot(
@@ -100,14 +121,26 @@ grafik_tpt <- ggplot(
     width = 0.7
   ) +
   geom_text(
-    aes(label = format(round(TPT, 2), nsmall = 2, decimal.mark = ",")),
+    aes(
+      label = format(
+        round(TPT, 2),
+        nsmall = 2,
+        decimal.mark = ","
+      )
+    ),
     position = position_dodge(width = 0.8),
     hjust = -0.15,
     size = 2.6
   ) +
   coord_flip() +
-  facet_wrap(~ kelompok, ncol = 1, scales = "free_y") +   # dua panel; tiap panel hanya memuat provinsinya sendiri
-  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  facet_wrap(
+    ~ kelompok,
+    ncol = 1,
+    scales = "free_y"
+  ) +
+  scale_y_continuous(
+    expand = expansion(mult = c(0, 0.12))
+  ) +
   scale_fill_manual(
     values = c(
       "Februari 2024" = "#0000EE",
@@ -133,12 +166,25 @@ grafik_tpt <- ggplot(
     axis.text.y = element_text(size = 10),
     legend.position = "bottom",
     panel.grid.major.y = element_blank(),
-    strip.text = element_text(face = "bold", hjust = 0, size = 11)
+    strip.text = element_text(
+      face = "bold",
+      hjust = 0,
+      size = 11
+    )
   )
+
 
 # Menampilkan grafik
 grafik_tpt
 
-# Menyimpan grafik (ukuran lebih tinggi agar angka tidak saling menimpa)
-ggsave("D:/matkeu/grafik_tpt_5_tertinggi_terendah.png", grafik_tpt,
-       width = 10, height = 9, dpi = 300, bg = "white")
+
+# Menyimpan grafik
+# Ukuran lebih tinggi agar angka tidak saling menimpa
+ggsave(
+  "D:/matkeu/grafik_tpt_5_tertinggi_terendah.png",
+  grafik_tpt,
+  width = 10,
+  height = 9,
+  dpi = 300,
+  bg = "white"
+)
