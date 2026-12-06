@@ -11,7 +11,7 @@ library(viridis)
 
 # A. EXPLORATORY DATA ANALYSIS (EDA)
 # Membaca data
-data <- read_excel("C:\\Users\\Hype AMD\\Downloads\\dataset_kell5 (1).xlsx", sheet = "prov")
+data <- read_excel("dataset/dataset_kell5.xlsx", sheet = "prov")
 
 # Pemeriksaan data
 # Jumlah observasi dan variabel
@@ -47,7 +47,7 @@ summary(data_analisis)
 
 # B. REPEATED MEASURES ANOVA
 # Import dataset
-data <- read_excel("C:\\Users\\Hype AMD\\Downloads\\dataset_kell5 (1).xlsx")
+data <- read_excel("dataset/dataset_kell5.xlsx")
 
 # Melihat nama variabel
 names(data)
@@ -165,10 +165,10 @@ summary(model_log)$adj.r.squared
 
 # D. VISUALISASI DATA (PETA & GROUPED BAR CHART)
 # Membaca data
-data <- read_excel("C:\\Users\\Hype AMD\\Downloads\\dataset_kell5 (1).xlsx")
+data <- read_excel("dataset/dataset_kell5.xlsx")
 
 # Membaca file GeoJSON
-peta <- st_read("C:\\Users\\Hype AMD\\Downloads\\38 Provinsi Indonesia - Provinsi.json")
+peta <- st_read("dataset/38 Provinsi Indonesia - Provinsi.json")
 
 # Mengecek nama provinsi dalam file peta
 unique(peta$PROVINSI)
@@ -299,7 +299,7 @@ grafik_tpt
 
 # E. SCATTERPLOT PDRB PER KAPITA 2025 DAN TPAK AGUSTUS 2025
 # Membaca data
-data <- read_excel("C:\\Users\\Hype AMD\\Downloads\\dataset_kell5 (1).xlsx")
+data <- read_excel("dataset/dataset_kell5.xlsx")
 
 # Mengambil data lengkap untuk scatterplot
 data_scatter <- data[
