@@ -29,10 +29,8 @@ data_peta <- peta %>%
   left_join(data, by = c("PROVINSI" = "provinsi"))
 
 
-# ==================================================
 # VISUALISASI 1: PETA PDRB PER KAPITA ADHK 2010
 # TAHUN 2025
-# ==================================================
 
 ggplot(data_peta) +
   geom_sf(aes(fill = pdrbhk25_ribu),
@@ -58,10 +56,8 @@ ggplot(data_peta) +
   )
 
 
-# ==================================================
 # VISUALISASI 2: GROUPED BAR CHART TPT FEBRUARI 2024-2026
 # 5 PROVINSI DENGAN TPT TERTINGGI DAN TERENDAH
-# ==================================================
 
 # Memilih 5 teratas dan 5 terendah berdasarkan TPT Februari 2026
 lima_tertinggi <- data %>%
